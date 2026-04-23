@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IG Caption AI Assistant ✨</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 95%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: black;
+      color: white;
+      cursor: pointer;
+      width: 100%;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      opacity: 0.85;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 15px;
+      min-height: 50px;
+      line-height: 1.5;
+    }
+
+    .loading {
+      opacity: 0.6;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>IG Caption AI ✨</h1>
+  <p>Generate captions based on your vibe</p >
+
+  <input id="mood" placeholder="Mood (happy, calm)">
+  <input id="scene" placeholder="Scene (cafe, dinner)">
+  <input id="tone" placeholder="Tone (cute, classy)">
+
+  <button onclick="generate()">Generate Caption</button>
+
+  <p id="result">Your caption will appear here...</p >
+</div>
+
+<script>
+async function generate() {
+  const mood = document.getElementById("mood").value;
+  const scene = document.getElementById("scene").value;
+  const tone = document.getElementById("tone").value;
+  const result = document.getElementById("result");
+
+  result.innerText = "✨ Generating...";
+  result.classList.add("loading");
+
+  const res = await fetch("/generate", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ mood, scene, tone })
+  });
+
+  const data = await res.json();
+
+  result.innerText = "";
+  result.classList.remove("loading");
+
+  let text = data.result;
+  let i = 0;
+
+  function type() {
+    if (i < text.length) {
+      result.innerText += text.charAt(i);
+      i++;
+      setTimeout(type, 25);
+    }
+  }
+
+  type();
+}
+</script>
+
+</body>
+</html>
